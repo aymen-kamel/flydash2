@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ColisTrack - Futuristic Drone Delivery */
+    --background: 220 30% 6%;
+    --foreground: 200 20% 95%;
+
+    --card: 220 30% 10%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 220 30% 12%;
+    --popover-foreground: 200 20% 95%;
+
+    /* Primary - Neon Cyan */
+    --primary: 185 100% 50%;
+    --primary-foreground: 220 30% 6%;
+
+    /* Secondary - Electric Purple */
+    --secondary: 280 100% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 25% 15%;
+    --muted-foreground: 220 15% 55%;
+
+    /* Accent - Neon Pink */
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 90% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 18%;
+    --ring: 185 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Status Colors - Futuristic */
+    --status-ordered: 220 20% 50%;
+    --status-confirmed: 280 100% 65%;
+    --status-preparing: 45 100% 55%;
+    --status-ready: 185 100% 50%;
+    --status-courier: 185 100% 50%;
+    --status-en-route: 200 100% 55%;
+    --status-collected: 280 100% 65%;
+    --status-delivery: 320 100% 60%;
+    --status-nearby: 45 100% 55%;
+    --status-arrived: 150 100% 50%;
+    --status-delivered: 150 100% 50%;
+
+    /* Futuristic Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(185 100% 50%) 0%, hsl(200 100% 55%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(280 100% 65%) 0%, hsl(320 100% 60%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(320 100% 60%) 0%, hsl(280 100% 65%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(150 100% 50%) 0%, hsl(185 100% 50%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(220 30% 8%) 0%, hsl(280 50% 15%) 50%, hsl(220 30% 8%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(220 30% 6%) 0%, hsl(220 30% 3%) 100%);
+    --gradient-cyber: linear-gradient(135deg, hsl(185 100% 50% / 0.2) 0%, hsl(280 100% 65% / 0.2) 100%);
+
+    /* Shadows - Neon Glow */
+    --shadow-sm: 0 2px 8px -2px hsl(185 100% 50% / 0.15);
+    --shadow-md: 0 8px 24px -8px hsl(185 100% 50% / 0.2);
+    --shadow-lg: 0 16px 48px -16px hsl(185 100% 50% / 0.25);
+    --shadow-glow: 0 0 30px hsl(185 100% 50% / 0.4);
+    --shadow-glow-secondary: 0 0 30px hsl(280 100% 65% / 0.4);
+    --shadow-glow-accent: 0 0 30px hsl(320 100% 60% / 0.4);
+
+    --sidebar-background: 220 30% 8%;
+    --sidebar-foreground: 200 20% 95%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 220 30% 6%;
+    --sidebar-accent: 220 30% 15%;
+    --sidebar-accent-foreground: 200 20% 95%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 185 100% 50%;
+  }
+
+  .dark {
+    --background: 220 30% 4%;
+    --foreground: 200 20% 95%;
+
+    --card: 220 30% 8%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 220 30% 10%;
+    --popover-foreground: 200 20% 95%;
+
+    --primary: 185 100% 55%;
+    --primary-foreground: 220 30% 6%;
+
+    --secondary: 280 100% 70%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 25% 12%;
+    --muted-foreground: 220 15% 50%;
+
+    --accent: 320 100% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 15%;
+    --ring: 185 100% 55%;
+
+    --sidebar-background: 220 30% 6%;
+    --sidebar-foreground: 200 20% 95%;
+    --sidebar-primary: 185 100% 55%;
+    --sidebar-primary-foreground: 220 30% 6%;
+    --sidebar-accent: 220 25% 12%;
+    --sidebar-accent-foreground: 200 20% 95%;
+    --sidebar-border: 220 30% 18%;
+    --sidebar-ring: 185 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Exo 2', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .gradient-success {
+    background: var(--gradient-success);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-dark {
+    background: var(--gradient-dark);
+  }
+
+  .gradient-cyber {
+    background: var(--gradient-cyber);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-glow-secondary {
+    box-shadow: var(--shadow-glow-secondary);
+  }
+
+  .shadow-glow-accent {
+    box-shadow: var(--shadow-glow-accent);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+
+  .text-glow-secondary {
+    text-shadow: 0 0 20px hsl(var(--secondary) / 0.5);
+  }
+  
+  .glass {
+    @apply backdrop-blur-xl bg-card/60 border border-primary/20;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-xl bg-background/80 border border-primary/10;
+  }
+
+  .cyber-border {
+    @apply border border-primary/30 shadow-glow;
+  }
+
+  .cyber-grid {
+    background-image: 
+      linear-gradient(hsl(var(--primary) / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .scanline {
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      hsl(var(--primary) / 0.02) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+}
+
+/* Futuristic Animations */
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes drone-hover {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+}
+
+@keyframes drone-fly {
+  0% {
+    transform: translateX(-100%) translateY(0);
+  }
+  50% {
+    transform: translateX(50%) translateY(-20px);
+  }
+  100% {
+    transform: translateX(200%) translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tracking-line {
+  from {
+    height: 0%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+  }
+}
+
+@keyframes border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes propeller-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+.animate-drone-hover {
+  animation: drone-hover 3s ease-in-out infinite;
+}
+
+.animate-drone-fly {
+  animation: drone-fly 8s linear infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out forwards;
+}
+
+.animate-tracking-line {
+  animation: tracking-line 1s ease-out forwards;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-border-flow {
+  background-size: 200% 200%;
+  animation: border-flow 3s ease infinite;
+}
+
+.animate-radar {
+  animation: radar-sweep 3s linear infinite;
+}
+
+.animate-propeller {
+  animation: propeller-spin 0.1s linear infinite;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
